@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 
 import TaskMeta from "../components/TaskMeta";
+import { getTodayDate } from "../utils/dates";
+import { getTodaysTasks, sortTasks } from "../utils/tasks";
 
 function Home({
   tasks,
@@ -57,6 +59,8 @@ function Home({
   const todaysRoutines = routines.filter((routine) =>
     routine.days?.includes(currentDay),
   );
+
+  const todaysTasks = sortTasks(getTodaysTasks(tasks, getTodayDate()));
 
   return (
     <main className="dashboard">
@@ -176,10 +180,12 @@ function Home({
           </div>
 
           <div className="dashboard-task-list">
-            {tasks.length === 0 ? (
-              <p className="empty-message">No tasks yet.</p>
+            {todaysTasks.length === 0 ? (
+              <p className="empty-message">
+                {tasks.length === 0 ? "No tasks yet." : "Nothing due today."}
+              </p>
             ) : (
-              tasks.map((task) => (
+              todaysTasks.map((task) => (
                 <div
                   className={`dashboard-task ${
                     task.completed ? "completed" : ""

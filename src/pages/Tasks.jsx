@@ -1,4 +1,5 @@
 import TaskMeta from "../components/TaskMeta";
+import { sortTasks } from "../utils/tasks";
 
 function Tasks({ tasks, onToggleTask, onDeleteTask }) {
   return (
@@ -17,7 +18,7 @@ function Tasks({ tasks, onToggleTask, onDeleteTask }) {
             <p>Create your first task to get started.</p>
           </div>
         ) : (
-          tasks.map((task) => (
+          sortTasks(tasks).map((task) => (
             <div
               className={`task-page-card ${task.completed ? "completed" : ""}`}
               key={task.id}
