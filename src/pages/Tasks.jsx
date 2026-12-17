@@ -1,3 +1,5 @@
+import TaskMeta from "../components/TaskMeta";
+
 function Tasks({ tasks, onToggleTask, onDeleteTask }) {
   return (
     <main className="tasks-page">
@@ -28,7 +30,10 @@ function Tasks({ tasks, onToggleTask, onDeleteTask }) {
                   {task.completed ? "✓" : ""}
                 </button>
 
-                <span className="task-name">{task.name}</span>
+                <div className="task-details">
+                  <span className="task-name">{task.name}</span>
+                  <TaskMeta task={task} />
+                </div>
               </div>
 
               <button

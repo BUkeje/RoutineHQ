@@ -1155,6 +1155,64 @@ main p {
 }
 
 /* =========================
+   TASK PRIORITY AND DUE DATE
+   ========================= */
+
+.task-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+
+  text-align: left;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 12px;
+}
+
+.priority-badge {
+  padding: 1px 8px;
+
+  border-radius: 999px;
+
+  font-weight: 600;
+}
+
+.priority-badge.low {
+  background: #29313c;
+  color: #b9c0d0;
+}
+
+.priority-badge.medium {
+  background: #5b4024;
+  color: #f3ad52;
+}
+
+.priority-badge.high {
+  background: #663344;
+  color: #ff809c;
+}
+
+.due-date {
+  color: #929aaa;
+}
+
+.due-date.overdue {
+  color: #ff8a8a;
+  font-weight: 600;
+}
+
+.completed .task-meta {
+  opacity: 0.5;
+}
+
+/* =========================
    NAVBAR RESPONSIVE
    ========================= */
 

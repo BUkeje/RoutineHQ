@@ -6,10 +6,7 @@ import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Routines from "./pages/Routines";
 import Tasks from "./pages/Tasks";
-
-function getTodayDate() {
-  return new Date().toLocaleDateString("en-CA");
-}
+import { getTodayDate } from "./utils/dates";
 
 function App() {
   const [showNewMenu, setShowNewMenu] = useState(false);

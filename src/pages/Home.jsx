@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 
+import TaskMeta from "../components/TaskMeta";
+
 function Home({
   tasks,
   routines,
@@ -191,7 +193,10 @@ function Home({
                     {task.completed ? "✓" : ""}
                   </button>
 
-                  <span className="task-name">{task.name}</span>
+                  <div className="task-details">
+                    <span className="task-name">{task.name}</span>
+                    <TaskMeta task={task} />
+                  </div>
 
                   <button
                     className="delete-button"
