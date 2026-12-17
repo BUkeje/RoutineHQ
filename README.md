@@ -1,16 +1,62 @@
-# React + Vite
+# RoutineHQ
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A small web app for keeping track of daily routines and one-off tasks, built with React and Vite. Everything is stored in your browser, so there's no account or server to set up.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Routines:** group several steps under one name, choose which days it repeats, and check off steps one at a time or all at once.
+- **Tasks:** add, complete and delete individual to-dos.
+- **Dashboard:** see today's scheduled routines, your tasks, completion counts and overall progress.
+- **Daily reset:** routine checkmarks clear the first time you load the app on a new day. Tasks stay as you left them.
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+You need [Node.js](https://nodejs.org/) 20.19+ or 22.12+.
 
-## Expanding the Oxlint configuration
+```bash
+git clone https://github.com/BUkeje/RoutineHQ.git
+cd RoutineHQ
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Then open the URL printed in the terminal (usually http://localhost:5173).
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Check the code with Oxlint |
+
+## Project structure
+
+```
+src/
+├── main.jsx              # Entry point
+├── App.jsx               # State, persistence, routing and create forms
+├── components/
+│   └── Navbar.jsx
+├── pages/
+│   ├── Home.jsx          # Dashboard
+│   ├── Routines.jsx
+│   └── Tasks.jsx
+├── App.css               # App styles
+└── index.css             # Global styles
+```
+
+## Built with
+
+- React 19
+- React Router 7
+- Vite 8
+- Oxlint
+
+## Good to know
+
+- Data is saved in `localStorage` under the `tasks` and `routines` keys. It doesn't sync between browsers or devices, and clearing site data erases it.
+- A routine with no repeat days appears on the Routines page but not under "Today's Routines".
+- The dashboard's progress and completion counts include all routines, not only those scheduled for today.
+- If you deploy to a static host, configure it to serve `index.html` for unknown paths so that `/routines` and `/tasks` work on refresh.
