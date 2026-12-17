@@ -5,8 +5,9 @@ A small web app for keeping track of daily routines and one-off tasks, built wit
 ## Features
 
 - **Routines:** group several steps under one name, choose which days it repeats, and check off steps one at a time or all at once.
-- **Tasks:** add, complete and delete individual to-dos.
-- **Dashboard:** see today's scheduled routines, your tasks, completion counts and overall progress.
+- **Tasks:** add, edit, complete and delete individual to-dos.
+- **Due dates and priorities:** give a task an optional due date and a Low, Medium or High priority. Unfinished tasks come first, ordered by due date (undated last) and then priority. Overdue tasks are highlighted.
+- **Dashboard:** see today's scheduled routines, today's tasks (undated, due today or overdue), completion counts and overall progress.
 - **Daily reset:** routine checkmarks clear the first time you load the app on a new day. Tasks stay as you left them.
 
 ## Getting started
@@ -38,11 +39,15 @@ src/
 ├── main.jsx              # Entry point
 ├── App.jsx               # State, persistence, routing and create forms
 ├── components/
-│   └── Navbar.jsx
+│   ├── Navbar.jsx
+│   └── TaskMeta.jsx      # Priority badge and due date
 ├── pages/
 │   ├── Home.jsx          # Dashboard
 │   ├── Routines.jsx
 │   └── Tasks.jsx
+├── utils/
+│   ├── dates.js          # Today's date and date formatting
+│   └── tasks.js          # Task sorting and today's-tasks filter
 ├── App.css               # App styles
 └── index.css             # Global styles
 ```
@@ -58,5 +63,6 @@ src/
 
 - Data is saved in `localStorage` under the `tasks` and `routines` keys. It doesn't sync between browsers or devices, and clearing site data erases it.
 - A routine with no repeat days appears on the Routines page but not under "Today's Routines".
-- The dashboard's progress and completion counts include all routines, not only those scheduled for today.
+- The dashboard's progress and completion counts include all tasks and routines, including those not due or scheduled today.
+- Tasks saved without a priority are treated as Medium.
 - If you deploy to a static host, configure it to serve `index.html` for unknown paths so that `/routines` and `/tasks` work on refresh.
