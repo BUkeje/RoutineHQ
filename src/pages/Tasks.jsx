@@ -1,7 +1,7 @@
 import TaskMeta from "../components/TaskMeta";
 import { sortTasks } from "../utils/tasks";
 
-function Tasks({ tasks, onToggleTask, onDeleteTask }) {
+function Tasks({ tasks, onToggleTask, onDeleteTask, onEditTask }) {
   return (
     <main className="tasks-page">
       <section className="page-header">
@@ -37,12 +37,18 @@ function Tasks({ tasks, onToggleTask, onDeleteTask }) {
                 </div>
               </div>
 
-              <button
-                className="delete-button"
-                onClick={() => onDeleteTask(task.id)}
-              >
-                Delete
-              </button>
+              <div className="task-page-actions">
+                <button className="edit-button" onClick={() => onEditTask(task)}>
+                  Edit
+                </button>
+
+                <button
+                  className="delete-button"
+                  onClick={() => onDeleteTask(task.id)}
+                >
+                  Delete
+                </button>
+              </div>
             </div>
           ))
         )}

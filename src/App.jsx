@@ -12,6 +12,7 @@ function App() {
   const [showNewMenu, setShowNewMenu] = useState(false);
   const [showTaskForm, setShowTaskForm] = useState(false);
   const [showRoutineForm, setShowRoutineForm] = useState(false);
+  const [editingTask, setEditingTask] = useState(null);
 
   const [tasks, setTasks] = useState(() => {
     const savedTasks = localStorage.getItem("tasks");
@@ -83,6 +84,18 @@ function App() {
     setTasks([...tasks, newTask]);
 
     setShowTaskForm(false);
+  }
+
+  function updateTask(taskName, dueDate, priority) {
+    setTasks(
+      tasks.map((task) =>
+        task.id === editingTask.id
+          ? { ...task, name: taskName, dueDate, priority }
+          : task,
+      ),
+    );
+
+    setEditingTask(null);
   }
 
   function deleteTask(taskId) {
@@ -200,6 +213,7 @@ function App() {
                 tasks={tasks}
                 onToggleTask={toggleTask}
                 onDeleteTask={deleteTask}
+                onEditTask={setEditingTask}
               />
             }
           />
@@ -231,7 +245,15 @@ function App() {
         )}
 
         {showTaskForm && (
-          <TaskForm onAddTask={addTask} onCancel={closeTaskForm} />
+          <TaskForm onSave={addTask} onCancel={closeTaskForm} />
+        )}
+
+        {editingTask && (
+          <TaskForm
+            task={editingTask}
+            onSave={updateTask}
+            onCancel={() => setEditingTask(null)}
+          />
         )}
 
         {showRoutineForm && (
@@ -242,10 +264,11 @@ function App() {
   );
 }
 
-function TaskForm({ onAddTask, onCancel }) {
-  const [taskName, setTaskName] = useState("");
-  const [dueDate, setDueDate] = useState("");
-  const [priority, setPriority] = useState("medium");
+// Creates a new task, or edits one when a task is passed in.
+function TaskForm({ task, onSave, onCancel }) {
+  const [taskName, setTaskName] = useState(task?.name ?? "");
+  const [dueDate, setDueDate] = useState(task?.dueDate ?? "");
+  const [priority, setPriority] = useState(task?.priority ?? "medium");
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -254,14 +277,18 @@ function TaskForm({ onAddTask, onCancel }) {
       return;
     }
 
-    onAddTask(taskName.trim(), dueDate, priority);
+    onSave(taskName.trim(), dueDate, priority);
   }
 
   return (
     <div className="modal-overlay">
       <div className="new-modal">
-        <h2>New Task</h2>
-        <p>Add something you need to get done.</p>
+        <h2>{task ? "Edit Task" : "New Task"}</h2>
+        <p>
+          {task
+            ? "Update the details of this task."
+            : "Add something you need to get done."}
+        </p>
 
         <form onSubmit={handleSubmit}>
           <label className="form-label">Task Name</label>
@@ -303,7 +330,7 @@ function TaskForm({ onAddTask, onCancel }) {
           </select>
 
           <button className="create-task-button" type="submit">
-            Create Task
+            {task ? "Save Changes" : "Create Task"}
           </button>
 
           <button className="cancel-button" type="button" onClick={onCancel}>

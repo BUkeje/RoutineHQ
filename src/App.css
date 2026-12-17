@@ -981,6 +981,32 @@ main p {
   color: #ff8a8a;
 }
 
+.task-page-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.edit-button {
+  padding: 6px 10px;
+
+  background: transparent;
+  color: #6ca7ff;
+
+  border: none;
+  border-radius: 6px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.edit-button:hover {
+  background-color: #1f2d42;
+  color: #91bdff;
+}
+
 /* ---------- Tasks Inside Routine ---------- */
 
 .routine-tasks {
