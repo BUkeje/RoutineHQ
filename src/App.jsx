@@ -74,11 +74,13 @@ function App() {
     setShowTaskForm(false);
   }
 
-  function addTask(taskName) {
+  function addTask(taskName, dueDate, priority) {
     const newTask = {
       id: Date.now(),
       name: taskName,
       completed: false,
+      dueDate, // "YYYY-MM-DD", or "" for no due date
+      priority, // "low" | "medium" | "high"
     };
 
     setTasks([...tasks, newTask]);
@@ -245,6 +247,8 @@ function App() {
 
 function TaskForm({ onAddTask, onCancel }) {
   const [taskName, setTaskName] = useState("");
+  const [dueDate, setDueDate] = useState("");
+  const [priority, setPriority] = useState("medium");
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -253,7 +257,7 @@ function TaskForm({ onAddTask, onCancel }) {
       return;
     }
 
-    onAddTask(taskName.trim());
+    onAddTask(taskName.trim(), dueDate, priority);
   }
 
   return (
@@ -273,6 +277,33 @@ function TaskForm({ onAddTask, onCancel }) {
             onChange={(event) => setTaskName(event.target.value)}
             autoFocus
           />
+
+          <label className="form-label" htmlFor="due-date">
+            Due Date (optional)
+          </label>
+
+          <input
+            id="due-date"
+            className="task-input"
+            type="date"
+            value={dueDate}
+            onChange={(event) => setDueDate(event.target.value)}
+          />
+
+          <label className="form-label" htmlFor="priority">
+            Priority
+          </label>
+
+          <select
+            id="priority"
+            className="task-input"
+            value={priority}
+            onChange={(event) => setPriority(event.target.value)}
+          >
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
 
           <button className="create-task-button" type="submit">
             Create Task

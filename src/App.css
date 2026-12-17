@@ -684,6 +684,7 @@ main p {
   border-radius: 8px;
 
   outline: none;
+  color-scheme: dark;
 }
 
 .task-input:focus {
