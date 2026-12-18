@@ -35,6 +35,15 @@ function Navbar({ onNewClick }) {
         >
           Tasks
         </NavLink>
+
+        <NavLink
+          to="/history"
+          className={({ isActive }) =>
+            isActive ? "nav-link active" : "nav-link"
+          }
+        >
+          History
+        </NavLink>
       </div>
 
       <button className="new-button" onClick={onNewClick}>

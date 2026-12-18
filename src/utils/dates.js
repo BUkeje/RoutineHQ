@@ -26,3 +26,20 @@ export const daysOfWeek = [
   "Saturday",
   "Sunday",
 ];
+
+function parseDate(dateString) {
+  const [year, month, day] = dateString.split("-").map(Number);
+
+  return new Date(year, month - 1, day);
+}
+
+export function getWeekday(dateString) {
+  return parseDate(dateString).toLocaleDateString("en-US", { weekday: "long" });
+}
+
+export function addDays(dateString, amount) {
+  const date = parseDate(dateString);
+  date.setDate(date.getDate() + amount);
+
+  return date.toLocaleDateString("en-CA");
+}

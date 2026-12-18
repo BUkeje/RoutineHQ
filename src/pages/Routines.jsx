@@ -1,7 +1,10 @@
 import { daysOfWeek } from "../utils/dates";
+import { getStreak } from "../utils/history";
 
 function Routines({
   routines,
+  history,
+  today,
   onToggleRoutineTask,
   onToggleRoutineComplete,
   onDeleteRoutine,
@@ -46,6 +49,7 @@ function Routines({
             ).length;
 
             const isCompleted = routine.tasks.every((task) => task.completed);
+            const streak = getStreak(routine, history, today);
 
             return (
               <div
@@ -68,6 +72,9 @@ function Routines({
 
                       <span className="routine-schedule">
                         {formatSchedule(routine.days)}
+                        {streak > 0 && (
+                          <strong className="streak"> {streak}-day streak</strong>
+                        )}
                       </span>
                     </div>
                   </div>

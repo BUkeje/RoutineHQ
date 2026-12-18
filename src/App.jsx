@@ -6,7 +6,9 @@ import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Routines from "./pages/Routines";
 import Tasks from "./pages/Tasks";
+import History from "./pages/History";
 import { daysOfWeek, getTodayDate } from "./utils/dates";
+import { buildDayRecord } from "./utils/history";
 
 let lastId = 0;
 
@@ -26,6 +28,7 @@ function App() {
   const [showRoutineForm, setShowRoutineForm] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
   const [editingRoutine, setEditingRoutine] = useState(null);
+  const [today, setToday] = useState(getTodayDate);
 
   const [tasks, setTasks] = useState(() => {
     const savedTasks = localStorage.getItem("tasks");
@@ -38,8 +41,6 @@ function App() {
 
     return savedRoutines ? JSON.parse(savedRoutines) : [];
   });
-
-  const [today, setToday] = useState(getTodayDate);
 
   // Notice a new day while the app stays open.
   useEffect(() => {
@@ -75,6 +76,24 @@ function App() {
       }),
     );
   }, [today]);
+
+  const [history, setHistory] = useState(() => {
+    const savedHistory = localStorage.getItem("history");
+
+    return savedHistory ? JSON.parse(savedHistory) : {};
+  });
+
+  // Keep today's summary in step with tasks and routines. Setting state during
+  // render is safe here because it only happens when the summary has changed.
+  const todayRecord = buildDayRecord(tasks, routines, today);
+
+  if (JSON.stringify(history[today]) !== JSON.stringify(todayRecord)) {
+    setHistory({ ...history, [today]: todayRecord });
+  }
+
+  useEffect(() => {
+    localStorage.setItem("history", JSON.stringify(history));
+  }, [history]);
 
   useEffect(() => {
     localStorage.setItem("tasks", JSON.stringify(tasks));
@@ -138,7 +157,13 @@ function App() {
   function toggleTask(taskId) {
     setTasks(
       tasks.map((task) =>
-        task.id === taskId ? { ...task, completed: !task.completed } : task,
+        task.id === taskId
+          ? {
+              ...task,
+              completed: !task.completed,
+              completedOn: task.completed ? null : getTodayDate(),
+            }
+          : task,
       ),
     );
   }
@@ -243,6 +268,8 @@ function App() {
               <Home
                 tasks={tasks}
                 routines={routines}
+                history={history}
+                today={today}
                 onToggleTask={toggleTask}
                 onDeleteTask={deleteTask}
               />
@@ -253,6 +280,8 @@ function App() {
             element={
               <Routines
                 routines={routines}
+                history={history}
+                today={today}
                 onToggleRoutineTask={toggleRoutineTask}
                 onToggleRoutineComplete={toggleRoutineComplete}
                 onDeleteRoutine={deleteRoutine}
@@ -270,6 +299,10 @@ function App() {
                 onEditTask={setEditingTask}
               />
             }
+          />
+          <Route
+            path="/history"
+            element={<History history={history} today={today} />}
           />
         </Routes>
 

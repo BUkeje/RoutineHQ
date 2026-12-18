@@ -8,6 +8,8 @@ A small web app for keeping track of daily routines and one-off tasks, built wit
 - **Tasks:** add, edit, complete and delete individual to-dos.
 - **Due dates and priorities:** give a task an optional due date and a Low, Medium or High priority. Unfinished tasks come first, ordered by due date (undated last) and then priority. Overdue tasks are highlighted.
 - **Dashboard:** see today's scheduled routines, today's tasks (undated, due today or overdue), completion counts and overall progress.
+- **Streaks:** see how many scheduled days in a row you've completed each routine.
+- **History:** a monthly calendar shaded by how much you finished each day. It records from the day you start using this version.
 - **Daily reset:** routine checkmarks clear when a new day starts, even if the app is still open. Tasks stay as you left them.
 
 ## Getting started
@@ -45,9 +47,11 @@ src/
 ├── pages/
 │   ├── Home.jsx          # Dashboard
 │   ├── Routines.jsx
-│   └── Tasks.jsx
+│   ├── Tasks.jsx
+│   └── History.jsx       # Monthly calendar
 ├── utils/
 │   ├── dates.js          # Today's date and date formatting
+│   ├── history.js        # Daily summaries and streaks
 │   ├── tasks.js          # Task sorting and today's-tasks filter
 │   └── *.test.js         # Unit tests
 ├── App.css               # App styles
@@ -64,8 +68,8 @@ src/
 
 ## Good to know
 
-- Data is saved in `localStorage` under the `tasks` and `routines` keys. It doesn't sync between browsers or devices, and clearing site data erases it.
+- Data is saved in `localStorage` under the `tasks`, `routines` and `history` keys. It doesn't sync between browsers or devices, and clearing site data erases it.
 - A routine with no repeat days appears on the Routines page but not under "Today's Routines".
 - The dashboard's progress and completion counts include all tasks and routines, including those not due or scheduled today.
 - Tasks saved without a priority are treated as Medium.
-- If you deploy to a static host, configure it to serve `index.html` for unknown paths so that `/routines` and `/tasks` work on refresh.
+- If you deploy to a static host, configure it to serve `index.html` for unknown paths so that `/routines`, `/tasks` and `/history` work on refresh.

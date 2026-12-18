@@ -3,10 +3,13 @@ import { Link } from "react-router-dom";
 import TaskMeta from "../components/TaskMeta";
 import { getTodayDate } from "../utils/dates";
 import { getTodaysTasks, sortTasks } from "../utils/tasks";
+import { getStreak } from "../utils/history";
 
 function Home({
   tasks,
   routines,
+  history,
+  today: todayDate,
   onToggleTask,
   onDeleteTask,
 }) {
@@ -120,6 +123,8 @@ function Home({
                   (task) => task.completed,
                 ).length;
 
+                const streak = getStreak(routine, history, todayDate);
+
                 const progress =
                   routine.tasks.length === 0
                     ? 0
@@ -132,6 +137,9 @@ function Home({
 
                       <span>
                         {completedCount} / {routine.tasks.length} completed
+                        {streak > 0 && (
+                          <b className="streak"> {streak}-day streak</b>
+                        )}
                       </span>
 
                       <div className="progress-bar">
