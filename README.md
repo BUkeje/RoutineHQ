@@ -13,6 +13,7 @@ A small web app for keeping track of daily routines and one-off tasks, built wit
 - **Undo delete:** bring back a deleted task or routine within 6 seconds.
 - **Streaks:** see how many scheduled days in a row you've completed each routine.
 - **History:** a monthly calendar shaded by how much you finished each day. It records from the day you start using this version.
+- **Phone layout:** bottom navigation, larger tap targets and popups that slide up from the bottom.
 - **Daily reset:** routine checkmarks clear when a new day starts, even if the app is still open. Tasks stay as you left them.
 
 ## Getting started

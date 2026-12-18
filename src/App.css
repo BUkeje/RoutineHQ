@@ -1389,29 +1389,158 @@ main p {
   }
 }
 
+/* =========================
+   PHONE LAYOUT
+   ========================= */
+
 @media (max-width: 600px) {
+  /* Top bar: logo and New button only. */
   .navbar {
     grid-template-columns: 1fr auto;
-    row-gap: 8px;
-    padding: 12px 18px;
+    min-height: 68px;
+    padding: 0 18px;
   }
 
+  .new-button {
+    min-height: 44px;
+  }
+
+  /* Page links move to the bottom, within thumb's reach. */
   .navbar-links {
-    grid-row: 2;
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 800;
+    justify-self: stretch; /* Undo the desktop centering: fill the width. */
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    /* The extra bottom space clears the iPhone home indicator. */
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+
+    background: #0f141a;
+    border-top: 1px solid #29313c;
+  }
+
+  .nav-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 48px;
+  }
+
+  /* Leave room so the bottom bar never covers the end of a page. */
+  main {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+  }
+
+  .undo-toast {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  /* Checkboxes look a little bigger, and an invisible area around each one
+     makes it about 44px to tap. */
+  .task-checkbox,
+  .routine-page-tasks .task-checkbox {
+    position: relative;
+
+    width: 24px;
+    height: 24px;
+
+    font-size: 14px;
+  }
+
+  .task-checkbox::after {
+    content: "";
+    position: absolute;
+    inset: -11px;
+  }
+
+  .routine-page-tasks .routine-task {
+    min-height: 48px;
+    gap: 16px;
+  }
+
+  .icon-button,
+  .calendar-nav {
+    width: 44px;
+    height: 44px;
+  }
+
+  .routine-page-header {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .routine-page-title {
+    flex-basis: 100%;
+  }
+
+  .routine-page-actions {
+    margin-left: auto;
+  }
+
+  /* Filters: search and category take a full row. */
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filters .task-input {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .filters .filter-search,
+  .filters > :last-child {
     grid-column: 1 / -1;
   }
 
-  .calendar {
-    padding: 12px;
+  /* Popups become full-width sheets that slide up from the bottom. */
+  .modal-overlay {
+    align-items: flex-end;
   }
 
-  .calendar-grid {
-    gap: 3px;
+  .new-modal {
+    width: 100%;
+    max-height: 90dvh;
+    padding: 24px 20px calc(16px + env(safe-area-inset-bottom));
+
+    border-radius: 18px 18px 0 0;
   }
 
-  .calendar-day {
-    min-height: 48px;
-    padding: 4px;
-    font-size: 11px;
+  /* 16px text stops iPhones zooming in when a field is tapped. */
+  .new-modal .task-input,
+  .filters .task-input {
+    font-size: 16px;
+  }
+
+  .new-modal button {
+    min-height: 44px;
+  }
+
+  .new-modal .remove-task-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .repeat-days {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Only animate for people who haven't asked for less motion. */
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .new-modal {
+    animation: slide-up 0.25s ease;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
   }
 }
