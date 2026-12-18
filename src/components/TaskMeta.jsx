@@ -23,6 +23,10 @@ function TaskMeta({ task }) {
         {priorityLabels[priority]}
       </span>
 
+      {task.category && (
+        <span className="category-badge">{task.category}</span>
+      )}
+
       {dueLabel && (
         <span className={`due-date ${isOverdue ? "overdue" : ""}`}>
           {dueLabel}

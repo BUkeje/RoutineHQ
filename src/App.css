@@ -1258,6 +1258,38 @@ main p {
 }
 
 /* =========================
+   FILTERS AND CATEGORIES
+   ========================= */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-bottom: 16px;
+}
+
+.filters .task-input {
+  width: auto;
+  margin: 0;
+}
+
+.filters .filter-search {
+  flex: 1 1 220px;
+}
+
+.category-badge {
+  padding: 1px 8px;
+
+  color: #b9c0d0;
+
+  border: 1px solid #56606d;
+  border-radius: 999px;
+
+  font-size: 12px;
+}
+
+/* =========================
    NAVBAR RESPONSIVE
    ========================= */
 

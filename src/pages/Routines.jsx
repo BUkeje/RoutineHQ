@@ -1,3 +1,6 @@
+import { useState } from "react";
+
+import CategorySelect from "../components/CategorySelect";
 import { daysOfWeek } from "../utils/dates";
 import { getStreak } from "../utils/history";
 
@@ -10,6 +13,12 @@ function Routines({
   onDeleteRoutine,
   onEditRoutine,
 }) {
+  const [category, setCategory] = useState("");
+
+  const shownRoutines = routines.filter(
+    (routine) => !category || routine.category === category,
+  );
+
   function formatSchedule(days) {
     if (!days || days.length === 0) {
       return "No schedule";
@@ -36,14 +45,33 @@ function Routines({
         </div>
       </section>
 
+      {routines.length > 0 && (
+        <section className="filters">
+          <CategorySelect
+            aria-label="Filter by category"
+            value={category}
+            onChange={setCategory}
+            emptyLabel="Any category"
+          />
+        </section>
+      )}
+
       <section className="routines-list">
         {routines.length === 0 ? (
           <div className="empty-page">
             <h2>No routines yet</h2>
             <p>Create your first routine to get started.</p>
           </div>
+        ) : shownRoutines.length === 0 ? (
+          <div className="empty-page">
+            <h2>No routines in this category</h2>
+
+            <button className="edit-button" onClick={() => setCategory("")}>
+              Show all
+            </button>
+          </div>
         ) : (
-          routines.map((routine) => {
+          shownRoutines.map((routine) => {
             const completedCount = routine.tasks.filter(
               (task) => task.completed,
             ).length;
@@ -69,6 +97,12 @@ function Routines({
 
                     <div className="routine-title-info">
                       <h2>{routine.name}</h2>
+
+                      {routine.category && (
+                        <span className="category-badge">
+                          {routine.category}
+                        </span>
+                      )}
 
                       <span className="routine-schedule">
                         {formatSchedule(routine.days)}

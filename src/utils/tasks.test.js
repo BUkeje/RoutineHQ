@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { getTodaysTasks, sortTasks } from "./tasks";
+import { filterTasks, getTodaysTasks, sortTasks } from "./tasks";
 
 const today = "2026-06-15";
 
@@ -79,5 +79,34 @@ describe("getTodaysTasks", () => {
       "today",
       "overdue",
     ]);
+  });
+});
+
+describe("filterTasks", () => {
+  const none = { query: "", status: "", priority: "", category: "" };
+  const tasks = [
+    makeTask("Write report", { category: "Work", priority: "high" }),
+    makeTask("Run", { category: "Health", dueDate: "2026-06-10" }),
+    makeTask("Read report", { completed: true, dueDate: "2026-06-10" }),
+  ];
+  const find = (filters) =>
+    names(filterTasks(tasks, { ...none, ...filters }, today));
+
+  test("returns everything when no filter is set", () => {
+    expect(find({})).toEqual(["Write report", "Run", "Read report"]);
+  });
+
+  test("searches names without caring about capitals", () => {
+    expect(find({ query: " REPORT " })).toEqual(["Write report", "Read report"]);
+  });
+
+  test("counts only unfinished past tasks as overdue", () => {
+    expect(find({ status: "overdue" })).toEqual(["Run"]);
+  });
+
+  test("combines filters", () => {
+    expect(find({ query: "report", category: "Work", priority: "high" })).toEqual(
+      ["Write report"],
+    );
   });
 });

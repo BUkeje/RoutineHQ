@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import "./App.css";
 import Navbar from "./components/Navbar";
+import CategorySelect from "./components/CategorySelect";
 import UndoToast from "./components/UndoToast";
 import Home from "./pages/Home";
 import Routines from "./pages/Routines";
@@ -123,13 +124,14 @@ function App() {
     setShowTaskForm(false);
   }
 
-  function addTask(taskName, dueDate, priority) {
+  function addTask(taskName, dueDate, priority, category) {
     const newTask = {
       id: Date.now(),
       name: taskName,
       completed: false,
       dueDate, // "YYYY-MM-DD", or "" for no due date
       priority, // "low" | "medium" | "high"
+      category, // "" for none
     };
 
     setTasks([...tasks, newTask]);
@@ -137,11 +139,11 @@ function App() {
     setShowTaskForm(false);
   }
 
-  function updateTask(taskName, dueDate, priority) {
+  function updateTask(taskName, dueDate, priority, category) {
     setTasks(
       tasks.map((task) =>
         task.id === editingTask.id
-          ? { ...task, name: taskName, dueDate, priority }
+          ? { ...task, name: taskName, dueDate, priority, category }
           : task,
       ),
     );
@@ -235,11 +237,12 @@ function App() {
     setShowRoutineForm(false);
   }
 
-  function addRoutine(routineName, routineTasks, selectedDays) {
+  function addRoutine(routineName, routineTasks, selectedDays, category) {
     const newRoutine = {
       id: Date.now(),
       name: routineName,
       days: selectedDays,
+      category,
       lastActiveDate: getTodayDate(),
       tasks: routineTasks,
     };
@@ -248,7 +251,12 @@ function App() {
     setShowRoutineForm(false);
   }
 
-  function updateRoutine(routineName, routineTasks, selectedDays) {
+  function updateRoutine(
+    routineName,
+    routineTasks,
+    selectedDays,
+    category,
+  ) {
     setRoutines(
       routines.map((routine) => {
         if (routine.id !== editingRoutine.id) {
@@ -259,6 +267,7 @@ function App() {
           ...routine,
           name: routineName,
           days: selectedDays,
+          category,
           // Take checkmarks from the saved routine, in case the daily
           // reset ran while the form was open.
           tasks: routineTasks.map((task) => ({
@@ -392,6 +401,7 @@ function TaskForm({ task, onSave, onCancel }) {
   const [taskName, setTaskName] = useState(task?.name ?? "");
   const [dueDate, setDueDate] = useState(task?.dueDate ?? "");
   const [priority, setPriority] = useState(task?.priority ?? "medium");
+  const [category, setCategory] = useState(task?.category ?? "");
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -400,7 +410,7 @@ function TaskForm({ task, onSave, onCancel }) {
       return;
     }
 
-    onSave(taskName.trim(), dueDate, priority);
+    onSave(taskName.trim(), dueDate, priority, category);
   }
 
   return (
@@ -452,6 +462,17 @@ function TaskForm({ task, onSave, onCancel }) {
             <option value="high">High</option>
           </select>
 
+          <label className="form-label" htmlFor="task-category">
+            Category
+          </label>
+
+          <CategorySelect
+            id="task-category"
+            value={category}
+            onChange={setCategory}
+            emptyLabel="None"
+          />
+
           <button className="create-task-button" type="submit">
             {task ? "Save Changes" : "Create Task"}
           </button>
@@ -468,6 +489,7 @@ function TaskForm({ task, onSave, onCancel }) {
 // Creates a new routine, or edits one when a routine is passed in.
 function RoutineForm({ routine, onSave, onCancel }) {
   const [routineName, setRoutineName] = useState(routine?.name ?? "");
+  const [category, setCategory] = useState(routine?.category ?? "");
   const [routineTasks, setRoutineTasks] = useState(
     () => routine?.tasks ?? [newStep()],
   );
@@ -524,7 +546,7 @@ function RoutineForm({ routine, onSave, onCancel }) {
       return;
     }
 
-    onSave(routineName.trim(), validTasks, selectedDays);
+    onSave(routineName.trim(), validTasks, selectedDays, category);
   }
 
   return (
@@ -547,6 +569,17 @@ function RoutineForm({ routine, onSave, onCancel }) {
             value={routineName}
             onChange={(event) => setRoutineName(event.target.value)}
             autoFocus
+          />
+
+          <label className="form-label" htmlFor="routine-category">
+            Category
+          </label>
+
+          <CategorySelect
+            id="routine-category"
+            value={category}
+            onChange={setCategory}
+            emptyLabel="None"
           />
 
           <label className="form-label">Repeat On</label>

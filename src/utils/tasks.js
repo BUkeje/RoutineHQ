@@ -34,3 +34,26 @@ export function getTodaysTasks(tasks, today) {
       (task.dueDate < today && !task.completed),
   );
 }
+
+// An empty filter value means "don't filter on this".
+export function filterTasks(tasks, { query, status, priority, category }, today) {
+  const search = query.trim().toLowerCase();
+
+  return tasks.filter((task) => {
+    const matchesStatus =
+      !status ||
+      (status === "open" && !task.completed) ||
+      (status === "completed" && task.completed) ||
+      (status === "overdue" &&
+        !task.completed &&
+        Boolean(task.dueDate) &&
+        task.dueDate < today);
+
+    return (
+      matchesStatus &&
+      task.name.toLowerCase().includes(search) &&
+      (!priority || (task.priority ?? "medium") === priority) &&
+      (!category || task.category === category)
+    );
+  });
+}
