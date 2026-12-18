@@ -2,8 +2,9 @@
   /* RoutineHQ is dark-only, so these don't change with the system theme. */
   --text: #9ca3af;
   --text-h: #f3f4f6;
-  --bg: #16171d;
-  --border: #2e303a;
+  --bg: #0d1218;
+  --card-bg: #171c23;
+  --card-border: #29313c;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -28,11 +29,7 @@ body {
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
+  width: 100%;
   min-height: 100svh;
   display: flex;
   flex-direction: column;

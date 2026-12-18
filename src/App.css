@@ -139,10 +139,12 @@ body {
    SHARED PAGE STYLES
    ========================= */
 
+/* Every page shares one column, however little it contains. */
 main {
-  margin: 50px auto;
-  padding: 0 32px;
-  max-width: 1200px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 32px 60px;
 }
 
 main h2 {
@@ -158,12 +160,6 @@ main p {
 /* =========================
    HOME DASHBOARD
    ========================= */
-
-.dashboard {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 55px 32px 20px;
-}
 
 /* ---------- Greeting ---------- */
 
@@ -224,9 +220,9 @@ main p {
 
   padding: 22px;
 
-  background: #171c23;
+  background: var(--card-bg);
 
-  border: 1px solid #29313c;
+  border: 1px solid var(--card-border);
   border-radius: 14px;
 
   text-align: left;
@@ -265,9 +261,9 @@ main p {
 .dashboard-panel {
   padding: 20px;
 
-  background: #151a20;
+  background: var(--card-bg);
 
-  border: 1px solid #29313c;
+  border: 1px solid var(--card-border);
   border-radius: 14px;
 }
 
@@ -428,8 +424,8 @@ main p {
 }
 
 @media (max-width: 600px) {
-  .dashboard {
-    padding: 35px 18px 20px;
+  main {
+    padding: 32px 18px 40px;
   }
 
   .dashboard-greeting {
@@ -470,9 +466,9 @@ main p {
   overflow-y: auto;
   padding: 28px;
 
-  background-color: #222326;
+  background-color: var(--card-bg);
 
-  border: 1px solid #303136;
+  border: 1px solid var(--card-border);
   border-radius: 16px;
 }
 
@@ -502,10 +498,10 @@ main p {
   width: 100%;
   padding: 18px;
 
-  background-color: #292a2e;
+  background-color: #1f262f;
   color: white;
 
-  border: 1px solid #38393e;
+  border: 1px solid #29313c;
   border-radius: 10px;
 
   text-align: left;
@@ -564,10 +560,10 @@ main p {
   padding: 12px 14px;
   margin-bottom: 16px;
 
-  background-color: #292a2e;
+  background-color: #1f262f;
   color: white;
 
-  border: 1px solid #38393e;
+  border: 1px solid #29313c;
   border-radius: 8px;
 
   outline: none;
@@ -699,7 +695,7 @@ main p {
   background-color: transparent;
   color: #888;
 
-  border: 1px solid #38393e;
+  border: 1px solid #29313c;
   border-radius: 8px;
 
   font-size: 20px;
@@ -717,10 +713,10 @@ main p {
   margin: 12px 0 16px;
   padding: 10px;
 
-  background-color: #292a2e;
+  background-color: #1f262f;
   color: #bbb;
 
-  border: 1px solid #38393e;
+  border: 1px solid #29313c;
   border-radius: 8px;
 
   cursor: pointer;
@@ -746,10 +742,10 @@ main p {
 .day-button {
   padding: 9px 4px;
 
-  background: #292a2e;
+  background: #1f262f;
   color: #929aaa;
 
-  border: 1px solid #38393e;
+  border: 1px solid #29313c;
   border-radius: 8px;
 
   font-size: 12px;
@@ -921,13 +917,6 @@ main p {
    ROUTINES PAGE
    ========================= */
 
-.routines-page {
-  max-width: 1100px;
-
-  margin: 50px auto;
-  padding: 0 32px 60px;
-}
-
 .page-header {
   display: flex;
   justify-content: space-between;
@@ -955,9 +944,9 @@ main p {
 .routine-page-card {
   padding: 20px;
 
-  background-color: #222326;
+  background-color: var(--card-bg);
 
-  border: 1px solid #303136;
+  border: 1px solid var(--card-border);
   border-radius: 14px;
 }
 
@@ -991,15 +980,15 @@ main p {
   margin-top: 16px;
   padding: 12px 0 0 18px;
 
-  border-top: 1px solid #303136;
+  border-top: 1px solid var(--card-border);
 }
 
 .empty-page {
   padding: 50px;
 
-  background-color: #222326;
+  background-color: var(--card-bg);
 
-  border: 1px solid #303136;
+  border: 1px solid var(--card-border);
   border-radius: 14px;
 
   text-align: center;
@@ -1035,13 +1024,6 @@ main p {
    TASKS PAGE
    ========================= */
 
-.tasks-page {
-  max-width: 1100px;
-
-  margin: 50px auto;
-  padding: 0 32px 60px;
-}
-
 .tasks-list {
   display: flex;
   flex-direction: column;
@@ -1055,9 +1037,9 @@ main p {
 
   padding: 18px 20px;
 
-  background-color: #222326;
+  background-color: var(--card-bg);
 
-  border: 1px solid #303136;
+  border: 1px solid var(--card-border);
   border-radius: 14px;
 }
 
