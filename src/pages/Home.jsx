@@ -66,7 +66,7 @@ function Home({
       {/* Greeting */}
       <section className="dashboard-greeting">
         <div>
-          <h1>{greeting} 👋</h1>
+          <h1>{greeting}</h1>
         </div>
 
         <div className="dashboard-date">
@@ -77,42 +77,28 @@ function Home({
       {/* Statistics */}
       <section className="stats-grid">
         <div className="stat-card">
-          <div className="stat-icon green">✓</div>
-
-          <div>
-            <h2>
-              {completedTasks} / {tasks.length}
-            </h2>
-            <p>Tasks completed</p>
-          </div>
+          <p>Tasks completed</p>
+          <h2>
+            {completedTasks} / {tasks.length}
+          </h2>
         </div>
 
         <div className="stat-card">
-          <div className="stat-icon purple">◎</div>
-
-          <div>
-            <h2>
-              {completedRoutines} / {routines.length}
-            </h2>
-            <p>Routines completed</p>
-          </div>
+          <p>Routines completed</p>
+          <h2>
+            {completedRoutines} / {routines.length}
+          </h2>
         </div>
 
         <div className="stat-card">
-          <div className="stat-icon orange">▣</div>
+          <p>Daily progress</p>
+          <h2>{dailyProgress}%</h2>
 
-          <div>
-            <h2>{tasks.length}</h2>
-            <p>Total tasks</p>
-          </div>
-        </div>
-
-        <div className="stat-card">
-          <div className="stat-icon pink">↗</div>
-
-          <div>
-            <h2>{dailyProgress}%</h2>
-            <p>Daily progress</p>
+          <div className="progress-bar">
+            <div
+              className="progress-fill"
+              style={{ width: `${dailyProgress}%` }}
+            />
           </div>
         </div>
       </section>
