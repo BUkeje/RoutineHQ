@@ -1,3 +1,5 @@
+import { daysOfWeek } from "../utils/dates";
+
 function Routines({
   routines,
   onToggleRoutineTask,
@@ -13,8 +15,14 @@ function Routines({
       return "Every day";
     }
 
-    return days.map((day) => day.slice(0, 3)).join(" · ");
+    // Filtering the week list keeps Monday-to-Sunday order,
+    // whatever order the days were clicked in.
+    return daysOfWeek
+      .filter((day) => days.includes(day))
+      .map((day) => day.slice(0, 3))
+      .join(" · ");
   }
+
   return (
     <main className="routines-page">
       <section className="page-header">

@@ -16,3 +16,13 @@ export function formatDate(dateString) {
     year: year === new Date().getFullYear() ? undefined : "numeric",
   });
 }
+
+export const daysOfWeek = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+];

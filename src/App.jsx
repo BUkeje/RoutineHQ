@@ -6,7 +6,7 @@ import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Routines from "./pages/Routines";
 import Tasks from "./pages/Tasks";
-import { getTodayDate } from "./utils/dates";
+import { daysOfWeek, getTodayDate } from "./utils/dates";
 
 function App() {
   const [showNewMenu, setShowNewMenu] = useState(false);
@@ -26,9 +26,25 @@ function App() {
     return savedRoutines ? JSON.parse(savedRoutines) : [];
   });
 
-  useEffect(() => {
-    const today = getTodayDate();
+  const [today, setToday] = useState(getTodayDate);
 
+  // Notice a new day while the app stays open.
+  useEffect(() => {
+    function checkDate() {
+      setToday(getTodayDate()); // React skips the re-render if unchanged
+    }
+
+    const timer = setInterval(checkDate, 60_000);
+    // Background tabs can delay timers, so also check on return.
+    document.addEventListener("visibilitychange", checkDate);
+
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", checkDate);
+    };
+  }, []);
+
+  useEffect(() => {
     setRoutines((currentRoutines) =>
       currentRoutines.map((routine) => {
         if (routine.lastActiveDate !== today) {
@@ -45,7 +61,7 @@ function App() {
         return routine;
       }),
     );
-  }, []);
+  }, [today]);
 
   useEffect(() => {
     localStorage.setItem("tasks", JSON.stringify(tasks));
@@ -345,16 +361,6 @@ function TaskForm({ task, onSave, onCancel }) {
 function RoutineForm({ onAddRoutine, onCancel }) {
   const [routineName, setRoutineName] = useState("");
   const [routineTasks, setRoutineTasks] = useState([""]);
-
-  const daysOfWeek = [
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-    "Sunday",
-  ];
 
   const [selectedDays, setSelectedDays] = useState([]);
   const allDaysSelected = selectedDays.length === daysOfWeek.length;

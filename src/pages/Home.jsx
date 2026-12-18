@@ -8,7 +8,6 @@ function Home({
   tasks,
   routines,
   onToggleTask,
-  onToggleRoutineTask,
   onDeleteTask,
   onNewTask,
   onNewRoutine,

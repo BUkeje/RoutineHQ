@@ -8,7 +8,7 @@ A small web app for keeping track of daily routines and one-off tasks, built wit
 - **Tasks:** add, edit, complete and delete individual to-dos.
 - **Due dates and priorities:** give a task an optional due date and a Low, Medium or High priority. Unfinished tasks come first, ordered by due date (undated last) and then priority. Overdue tasks are highlighted.
 - **Dashboard:** see today's scheduled routines, today's tasks (undated, due today or overdue), completion counts and overall progress.
-- **Daily reset:** routine checkmarks clear the first time you load the app on a new day. Tasks stay as you left them.
+- **Daily reset:** routine checkmarks clear when a new day starts, even if the app is still open. Tasks stay as you left them.
 
 ## Getting started
 
