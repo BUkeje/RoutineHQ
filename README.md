@@ -8,6 +8,7 @@ A small web app for keeping track of daily routines and one-off tasks, built wit
 - **Tasks:** add, edit, complete and delete individual to-dos.
 - **Due dates and priorities:** give a task an optional due date and a Low, Medium or High priority. Unfinished tasks come first, ordered by due date (undated last) and then priority. Overdue tasks are highlighted.
 - **Dashboard:** see today's scheduled routines, today's tasks (undated, due today or overdue), completion counts and overall progress.
+- **Undo delete:** bring back a deleted task or routine within 6 seconds.
 - **Streaks:** see how many scheduled days in a row you've completed each routine.
 - **History:** a monthly calendar shaded by how much you finished each day. It records from the day you start using this version.
 - **Daily reset:** routine checkmarks clear when a new day starts, even if the app is still open. Tasks stay as you left them.
@@ -43,6 +44,7 @@ src/
 ├── App.jsx               # State, persistence, routing and create forms
 ├── components/
 │   ├── Navbar.jsx
+│   ├── UndoToast.jsx     # Undo message after deleting
 │   └── TaskMeta.jsx      # Priority badge and due date
 ├── pages/
 │   ├── Home.jsx          # Dashboard

@@ -1211,6 +1211,53 @@ main p {
 }
 
 /* =========================
+   UNDO MESSAGE
+   ========================= */
+
+.undo-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 12px 14px 12px 18px;
+
+  background: #29313c;
+  color: #f5f7fa;
+
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+
+  font-size: 14px;
+  overflow-wrap: anywhere;
+
+  z-index: 900;
+}
+
+.undo-toast button {
+  padding: 6px 12px;
+
+  background: transparent;
+  color: #6ca7ff;
+
+  border: 1px solid #56606d;
+  border-radius: 6px;
+
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.undo-toast button:hover {
+  border-color: #6ca7ff;
+}
+
+/* =========================
    NAVBAR RESPONSIVE
    ========================= */
 

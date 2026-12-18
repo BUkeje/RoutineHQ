@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import "./App.css";
 import Navbar from "./components/Navbar";
+import UndoToast from "./components/UndoToast";
 import Home from "./pages/Home";
 import Routines from "./pages/Routines";
 import Tasks from "./pages/Tasks";
@@ -29,6 +30,8 @@ function App() {
   const [editingTask, setEditingTask] = useState(null);
   const [editingRoutine, setEditingRoutine] = useState(null);
   const [today, setToday] = useState(getTodayDate);
+  // The last deleted task or routine, kept while it can still be undone.
+  const [deleted, setDeleted] = useState(null);
 
   const [tasks, setTasks] = useState(() => {
     const savedTasks = localStorage.getItem("tasks");
@@ -146,12 +149,27 @@ function App() {
     setEditingTask(null);
   }
 
+  // Removes an item and remembers where it was, so Undo can put it back.
+  function deleteItem(type, list, setList, id) {
+    const index = list.findIndex((item) => item.id === id);
+
+    setDeleted({ type, item: list[index], index });
+    setList(list.filter((item) => item.id !== id));
+  }
+
   function deleteTask(taskId) {
-    setTasks(tasks.filter((task) => task.id !== taskId));
+    deleteItem("Task", tasks, setTasks, taskId);
   }
 
   function deleteRoutine(routineId) {
-    setRoutines(routines.filter((routine) => routine.id !== routineId));
+    deleteItem("Routine", routines, setRoutines, routineId);
+  }
+
+  function undoDelete() {
+    const setList = deleted.type === "Task" ? setTasks : setRoutines;
+
+    setList((list) => list.toSpliced(deleted.index, 0, deleted.item));
+    setDeleted(null);
   }
 
   function toggleTask(taskId) {
@@ -305,6 +323,16 @@ function App() {
             element={<History history={history} today={today} />}
           />
         </Routes>
+
+        {deleted && (
+          // A new key for each deletion restarts the countdown.
+          <UndoToast
+            key={deleted.item.id}
+            message={`${deleted.type} "${deleted.item.name}" deleted`}
+            onUndo={undoDelete}
+            onDismiss={setDeleted}
+          />
+        )}
 
         {showNewMenu && (
           <div className="modal-overlay">
