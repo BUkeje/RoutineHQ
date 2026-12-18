@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import CategorySelect from "../components/CategorySelect";
+import { EditIcon, TrashIcon } from "../components/Icons";
 import TaskMeta from "../components/TaskMeta";
 import { getTodayDate } from "../utils/dates";
 import { filterTasks, sortTasks } from "../utils/tasks";
@@ -107,15 +108,22 @@ function Tasks({ tasks, onToggleTask, onDeleteTask, onEditTask }) {
               </div>
 
               <div className="task-page-actions">
-                <button className="edit-button" onClick={() => onEditTask(task)}>
-                  Edit
+                <button
+                  className="edit-button icon-button"
+                  onClick={() => onEditTask(task)}
+                  aria-label={`Edit ${task.name}`}
+                  title="Edit"
+                >
+                  <EditIcon />
                 </button>
 
                 <button
-                  className="delete-button"
+                  className="delete-button icon-button"
                   onClick={() => onDeleteTask(task.id)}
+                  aria-label={`Delete ${task.name}`}
+                  title="Delete"
                 >
-                  Delete
+                  <TrashIcon />
                 </button>
               </div>
             </div>

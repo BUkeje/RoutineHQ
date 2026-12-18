@@ -1290,6 +1290,77 @@ main p {
 }
 
 /* =========================
+   TASK AND ROUTINE ROWS
+   ========================= */
+
+.icon-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+
+  width: 34px;
+  height: 34px;
+  padding: 0;
+
+  border: none;
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+.collapse-button {
+  background: transparent;
+  color: #929aaa;
+}
+
+.collapse-button:hover {
+  background: #29313c;
+  color: #f5f7fa;
+}
+
+.collapse-button svg {
+  transition: transform 0.2s ease;
+}
+
+.collapse-button.open svg {
+  transform: rotate(180deg);
+}
+
+.task-page-card {
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.task-page-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.task-page-actions {
+  flex-shrink: 0;
+}
+
+.routine-page-card {
+  padding: 16px;
+}
+
+.routine-page-card .progress-bar {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.routine-page-tasks {
+  margin-top: 14px;
+  padding: 6px 0 0 4px;
+}
+
+.routine-page-tasks .task-checkbox {
+  width: 18px;
+  height: 18px;
+}
+
+/* =========================
    NAVBAR RESPONSIVE
    ========================= */
 

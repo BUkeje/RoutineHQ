@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import CategorySelect from "../components/CategorySelect";
+import { ChevronIcon, EditIcon, TrashIcon } from "../components/Icons";
 import { daysOfWeek } from "../utils/dates";
 import { getStreak } from "../utils/history";
 
@@ -14,6 +15,16 @@ function Routines({
   onEditRoutine,
 }) {
   const [category, setCategory] = useState("");
+  // IDs of the routines whose steps are hidden. All start open.
+  const [collapsedIds, setCollapsedIds] = useState([]);
+
+  function toggleSteps(routineId) {
+    setCollapsedIds(
+      collapsedIds.includes(routineId)
+        ? collapsedIds.filter((id) => id !== routineId)
+        : [...collapsedIds, routineId],
+    );
+  }
 
   const shownRoutines = routines.filter(
     (routine) => !category || routine.category === category,
@@ -78,6 +89,8 @@ function Routines({
 
             const isCompleted = routine.tasks.every((task) => task.completed);
             const streak = getStreak(routine, history, today);
+            const isOpen = !collapsedIds.includes(routine.id);
+            const progress = (completedCount / routine.tasks.length) * 100;
 
             return (
               <div
@@ -98,18 +111,20 @@ function Routines({
                     <div className="routine-title-info">
                       <h2>{routine.name}</h2>
 
-                      {routine.category && (
-                        <span className="category-badge">
-                          {routine.category}
-                        </span>
-                      )}
-
-                      <span className="routine-schedule">
-                        {formatSchedule(routine.days)}
-                        {streak > 0 && (
-                          <strong className="streak"> {streak}-day streak</strong>
+                      <div className="task-meta">
+                        {routine.category && (
+                          <span className="category-badge">
+                            {routine.category}
+                          </span>
                         )}
-                      </span>
+
+                        <span className="routine-schedule">
+                          {formatSchedule(routine.days)}
+                          {streak > 0 && (
+                            <strong className="streak"> {streak}-day streak</strong>
+                          )}
+                        </span>
+                      </div>
                     </div>
                   </div>
 
@@ -119,22 +134,45 @@ function Routines({
                     </span>
 
                     <button
-                      className="edit-button"
+                      className="edit-button icon-button"
                       onClick={() => onEditRoutine(routine)}
+                      aria-label={`Edit ${routine.name}`}
+                      title="Edit"
                     >
-                      Edit
+                      <EditIcon />
                     </button>
 
                     <button
-                      className="delete-button"
+                      className="delete-button icon-button"
                       onClick={() => onDeleteRoutine(routine.id)}
+                      aria-label={`Delete ${routine.name}`}
+                      title="Delete"
                     >
-                      Delete
+                      <TrashIcon />
+                    </button>
+
+                    <button
+                      className={`icon-button collapse-button ${
+                        isOpen ? "open" : ""
+                      }`}
+                      onClick={() => toggleSteps(routine.id)}
+                      aria-expanded={isOpen}
+                      aria-label={`Steps in ${routine.name}`}
+                      title={isOpen ? "Hide steps" : "Show steps"}
+                    >
+                      <ChevronIcon />
                     </button>
                   </div>
                 </div>
 
-                <div className="routine-page-tasks">
+                <div className="progress-bar">
+                  <div
+                    className="progress-fill"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
+
+                <div className="routine-page-tasks" hidden={!isOpen}>
                   {routine.tasks.map((task) => (
                     <div
                       className={`routine-task ${

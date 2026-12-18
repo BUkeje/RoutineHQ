@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 
+import { TrashIcon } from "../components/Icons";
 import TaskMeta from "../components/TaskMeta";
 import { getTodayDate } from "../utils/dates";
 import { getTodaysTasks, sortTasks } from "../utils/tasks";
@@ -196,10 +197,12 @@ function Home({
                   </div>
 
                   <button
-                    className="delete-button"
+                    className="delete-button icon-button"
                     onClick={() => onDeleteTask(task.id)}
+                    aria-label={`Delete ${task.name}`}
+                    title="Delete"
                   >
-                    Delete
+                    <TrashIcon />
                   </button>
                 </div>
               ))
