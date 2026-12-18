@@ -206,8 +206,6 @@ function App() {
                 routines={routines}
                 onToggleTask={toggleTask}
                 onDeleteTask={deleteTask}
-                onNewTask={openTaskForm}
-                onNewRoutine={openRoutineForm}
               />
             }
           />

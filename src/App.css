@@ -409,90 +409,6 @@ main p {
   margin-left: auto;
 }
 
-/* ---------- Quick Create ---------- */
-
-.quick-create-panel {
-  margin-top: 22px;
-  padding: 24px;
-
-  background: #151a20;
-
-  border: 1px solid #29313c;
-  border-radius: 14px;
-}
-
-.quick-create-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.quick-create-header h2 {
-  margin: 0;
-  font-size: 18px;
-}
-
-.quick-create-header p {
-  margin: 5px 0 0;
-
-  color: #929aaa;
-  font-size: 14px;
-}
-
-.quick-create-icon {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  width: 42px;
-  height: 42px;
-
-  background: #7657e8;
-
-  border-radius: 50%;
-
-  font-size: 24px;
-}
-
-.quick-create-buttons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-
-  margin-top: 22px;
-}
-
-.quick-create-buttons button {
-  padding: 17px;
-
-  color: white;
-
-  border: none;
-  border-radius: 10px;
-
-  font-size: 16px;
-  font-weight: 600;
-
-  cursor: pointer;
-
-  transition:
-    transform 0.2s ease,
-    filter 0.2s ease;
-}
-
-.quick-create-buttons button:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.1);
-}
-
-.quick-task-button {
-  background: linear-gradient(135deg, #167b5e, #209a72);
-}
-
-.quick-routine-button {
-  background: linear-gradient(135deg, #4b42a8, #6252c7);
-}
-
 /* ---------- Empty State ---------- */
 
 .empty-message {
@@ -527,10 +443,6 @@ main p {
   }
 
   .stats-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .quick-create-buttons {
     grid-template-columns: 1fr;
   }
 }

@@ -9,8 +9,6 @@ function Home({
   routines,
   onToggleTask,
   onDeleteTask,
-  onNewTask,
-  onNewRoutine,
 }) {
   const completedTasks = tasks.filter((task) => task.completed).length;
 
@@ -199,28 +197,6 @@ function Home({
               ))
             )}
           </div>
-        </div>
-      </section>
-
-      {/* Quick Create */}
-      <section className="quick-create-panel">
-        <div className="quick-create-header">
-          <div className="quick-create-icon">+</div>
-
-          <div>
-            <h2>Quick Create</h2>
-            <p>Add a new task or routine in seconds.</p>
-          </div>
-        </div>
-
-        <div className="quick-create-buttons">
-          <button className="quick-task-button" onClick={onNewTask}>
-            + New Task
-          </button>
-
-          <button className="quick-routine-button" onClick={onNewRoutine}>
-            + New Routine
-          </button>
         </div>
       </section>
     </main>
