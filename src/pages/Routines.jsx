@@ -5,6 +5,7 @@ function Routines({
   onToggleRoutineTask,
   onToggleRoutineComplete,
   onDeleteRoutine,
+  onEditRoutine,
 }) {
   function formatSchedule(days) {
     if (!days || days.length === 0) {
@@ -75,6 +76,13 @@ function Routines({
                     <span className="routine-progress">
                       {completedCount} / {routine.tasks.length}
                     </span>
+
+                    <button
+                      className="edit-button"
+                      onClick={() => onEditRoutine(routine)}
+                    >
+                      Edit
+                    </button>
 
                     <button
                       className="delete-button"

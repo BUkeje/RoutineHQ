@@ -4,7 +4,7 @@ A small web app for keeping track of daily routines and one-off tasks, built wit
 
 ## Features
 
-- **Routines:** group several steps under one name, choose which days it repeats, and check off steps one at a time or all at once.
+- **Routines:** group several steps under one name, choose which days it repeats, and check off steps one at a time or all at once. Editing a routine keeps its checkmarks.
 - **Tasks:** add, edit, complete and delete individual to-dos.
 - **Due dates and priorities:** give a task an optional due date and a Low, Medium or High priority. Unfinished tasks come first, ordered by due date (undated last) and then priority. Overdue tasks are highlighted.
 - **Dashboard:** see today's scheduled routines, today's tasks (undated, due today or overdue), completion counts and overall progress.

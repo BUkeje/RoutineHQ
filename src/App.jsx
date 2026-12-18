@@ -8,11 +8,24 @@ import Routines from "./pages/Routines";
 import Tasks from "./pages/Tasks";
 import { daysOfWeek, getTodayDate } from "./utils/dates";
 
+let lastId = 0;
+
+// A unique number, even when called twice in the same millisecond.
+function newId() {
+  lastId = Math.max(Date.now(), lastId + 1);
+  return lastId;
+}
+
+function newStep() {
+  return { id: newId(), name: "", completed: false };
+}
+
 function App() {
   const [showNewMenu, setShowNewMenu] = useState(false);
   const [showTaskForm, setShowTaskForm] = useState(false);
   const [showRoutineForm, setShowRoutineForm] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
+  const [editingRoutine, setEditingRoutine] = useState(null);
 
   const [tasks, setTasks] = useState(() => {
     const savedTasks = localStorage.getItem("tasks");
@@ -192,6 +205,32 @@ function App() {
     setShowRoutineForm(false);
   }
 
+  function updateRoutine(routineName, routineTasks, selectedDays) {
+    setRoutines(
+      routines.map((routine) => {
+        if (routine.id !== editingRoutine.id) {
+          return routine;
+        }
+
+        return {
+          ...routine,
+          name: routineName,
+          days: selectedDays,
+          // Take checkmarks from the saved routine, in case the daily
+          // reset ran while the form was open.
+          tasks: routineTasks.map((task) => ({
+            ...task,
+            completed:
+              routine.tasks.find((saved) => saved.id === task.id)?.completed ??
+              false,
+          })),
+        };
+      }),
+    );
+
+    setEditingRoutine(null);
+  }
+
   return (
     <>
       <BrowserRouter>
@@ -217,6 +256,7 @@ function App() {
                 onToggleRoutineTask={toggleRoutineTask}
                 onToggleRoutineComplete={toggleRoutineComplete}
                 onDeleteRoutine={deleteRoutine}
+                onEditRoutine={setEditingRoutine}
               />
             }
           />
@@ -271,7 +311,15 @@ function App() {
         )}
 
         {showRoutineForm && (
-          <RoutineForm onAddRoutine={addRoutine} onCancel={closeRoutineForm} />
+          <RoutineForm onSave={addRoutine} onCancel={closeRoutineForm} />
+        )}
+
+        {editingRoutine && (
+          <RoutineForm
+            routine={editingRoutine}
+            onSave={updateRoutine}
+            onCancel={() => setEditingRoutine(null)}
+          />
         )}
       </BrowserRouter>
     </>
@@ -356,11 +404,14 @@ function TaskForm({ task, onSave, onCancel }) {
   );
 }
 
-function RoutineForm({ onAddRoutine, onCancel }) {
-  const [routineName, setRoutineName] = useState("");
-  const [routineTasks, setRoutineTasks] = useState([""]);
+// Creates a new routine, or edits one when a routine is passed in.
+function RoutineForm({ routine, onSave, onCancel }) {
+  const [routineName, setRoutineName] = useState(routine?.name ?? "");
+  const [routineTasks, setRoutineTasks] = useState(
+    () => routine?.tasks ?? [newStep()],
+  );
 
-  const [selectedDays, setSelectedDays] = useState([]);
+  const [selectedDays, setSelectedDays] = useState(routine?.days ?? []);
   const allDaysSelected = selectedDays.length === daysOfWeek.length;
 
   function toggleDay(day) {
@@ -381,24 +432,20 @@ function RoutineForm({ onAddRoutine, onCancel }) {
     }
   }
 
-  function handleTaskChange(index, value) {
-    const updatedTasks = [...routineTasks];
-
-    updatedTasks[index] = value;
-
-    setRoutineTasks(updatedTasks);
+  function handleTaskChange(taskId, value) {
+    setRoutineTasks(
+      routineTasks.map((task) =>
+        task.id === taskId ? { ...task, name: value } : task,
+      ),
+    );
   }
 
   function addTaskField() {
-    setRoutineTasks([...routineTasks, ""]);
+    setRoutineTasks([...routineTasks, newStep()]);
   }
 
-  function removeTaskField(index) {
-    const updatedTasks = routineTasks.filter(
-      (_, taskIndex) => taskIndex !== index,
-    );
-
-    setRoutineTasks(updatedTasks);
+  function removeTaskField(taskId) {
+    setRoutineTasks(routineTasks.filter((task) => task.id !== taskId));
   }
 
   function handleSubmit(event) {
@@ -409,25 +456,25 @@ function RoutineForm({ onAddRoutine, onCancel }) {
     }
 
     const validTasks = routineTasks
-      .filter((task) => task.trim() !== "")
-      .map((task, index) => ({
-        id: Date.now() + index,
-        name: task.trim(),
-        completed: false,
-      }));
+      .filter((task) => task.name.trim() !== "")
+      .map((task) => ({ ...task, name: task.name.trim() }));
 
     if (validTasks.length === 0) {
       return;
     }
 
-    onAddRoutine(routineName.trim(), validTasks, selectedDays);
+    onSave(routineName.trim(), validTasks, selectedDays);
   }
 
   return (
     <div className="modal-overlay">
       <div className="new-modal">
-        <h2>New Routine</h2>
-        <p>Create a routine and add the tasks inside it.</p>
+        <h2>{routine ? "Edit Routine" : "New Routine"}</h2>
+        <p>
+          {routine
+            ? "Update this routine and its tasks."
+            : "Create a routine and add the tasks inside it."}
+        </p>
 
         <form onSubmit={handleSubmit}>
           <label className="form-label">Routine Name</label>
@@ -472,14 +519,14 @@ function RoutineForm({ onAddRoutine, onCancel }) {
 
           <div className="routine-task-list">
             {routineTasks.map((task, index) => (
-              <div className="routine-task-input" key={index}>
+              <div className="routine-task-input" key={task.id}>
                 <input
                   className="task-input"
                   type="text"
                   placeholder={`Task ${index + 1}`}
-                  value={task}
+                  value={task.name}
                   onChange={(event) =>
-                    handleTaskChange(index, event.target.value)
+                    handleTaskChange(task.id, event.target.value)
                   }
                 />
 
@@ -487,7 +534,7 @@ function RoutineForm({ onAddRoutine, onCancel }) {
                   <button
                     className="remove-task-button"
                     type="button"
-                    onClick={() => removeTaskField(index)}
+                    onClick={() => removeTaskField(task.id)}
                   >
                     ×
                   </button>
@@ -505,7 +552,7 @@ function RoutineForm({ onAddRoutine, onCancel }) {
           </button>
 
           <button className="create-task-button" type="submit">
-            Create Routine
+            {routine ? "Save Changes" : "Create Routine"}
           </button>
 
           <button className="cancel-button" type="button" onClick={onCancel}>
