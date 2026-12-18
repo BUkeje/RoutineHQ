@@ -12,7 +12,7 @@ A small web app for keeping track of daily routines and one-off tasks, built wit
 
 ## Getting started
 
-You need [Node.js](https://nodejs.org/) 20.19+ or 22.12+.
+You need [Node.js](https://nodejs.org/) 20.19+ or 22.12+ to run the app, and 22.12+ to run the tests.
 
 ```bash
 git clone https://github.com/BUkeje/RoutineHQ.git
@@ -31,6 +31,7 @@ Then open the URL printed in the terminal (usually http://localhost:5173).
 | `npm run build` | Build for production into `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Check the code with Oxlint |
+| `npm test` | Run the unit tests with Vitest |
 
 ## Project structure
 
@@ -47,7 +48,8 @@ src/
 │   └── Tasks.jsx
 ├── utils/
 │   ├── dates.js          # Today's date and date formatting
-│   └── tasks.js          # Task sorting and today's-tasks filter
+│   ├── tasks.js          # Task sorting and today's-tasks filter
+│   └── *.test.js         # Unit tests
 ├── App.css               # App styles
 └── index.css             # Global styles
 ```
@@ -58,6 +60,7 @@ src/
 - React Router 7
 - Vite 8
 - Oxlint
+- Vitest
 
 ## Good to know
 
